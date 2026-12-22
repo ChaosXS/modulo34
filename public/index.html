@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda de contatos</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#eef2f7;color:#243044;margin:0}main{max-width:720px;padding:32px 20px;margin:auto}h1{margin:0 0 24px}form,.contato{background:white;border:1px solid #d8e0ea;border-radius:12px;padding:20px;margin:12px 0}label{display:block;font-weight:600;margin-bottom:12px}input{padding:10px;border:1px solid #8796aa;border-radius:6px;display:block;width:100%;font:inherit}button{padding:10px 14px;border:0;border-radius:7px;background:#254fc1;color:white;font:inherit;cursor:pointer;margin:4px}.delete{background:#a32939}.cancelar{background:#45556a}.contato p{overflow-wrap:anywhere;margin:6px 0}#feedback{min-height:1.5em}ul{list-style:none;padding:0}[hidden]{display:none!important}
+</style>
+<script src="main.js" defer></script>
+</head>
+<body><main>
+<h1>Agenda de contatos</h1>
+<form id="contact-form">
+  <label>Nome<input type="text" id="name" required minlength="2" maxlength="100"></label>
+  <label>E-mail<input type="email" id="email" required maxlength="150"></label>
+  <label>Telefone<input type="tel" id="phone" required pattern="[0-9+ \(\)\-]{8,20}"></label>
+  <button class="adicionar" type="submit">Adicionar</button>
+  <button class="alterar" type="submit" hidden>Alterar</button>
+  <button class="cancelar" type="button" hidden>Cancelar</button>
+</form>
+<p id="feedback" role="status" aria-live="polite"></p>
+<h2>Contatos</h2><ul id="contacts"></ul>
+</main></body></html>

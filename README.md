@@ -1,15 +1,36 @@
-# Módulo 34 — testes end-to-end com Cypress
+# Módulo 34 — testes end-to-end
 
-![JavaScript](https://img.shields.io/badge/JavaScript-7C3AED?style=for-the-badge&logo=javascript&logoColor=white) ![Cypress](https://img.shields.io/badge/Cypress-7C3AED?style=for-the-badge&logo=cypress&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-7C3AED?style=for-the-badge&logo=nodedotjs&logoColor=white)
+Exercício de Cypress com uma agenda local isolada: cadastrar, alterar e excluir contatos fictícios. Os dados da agenda vivem apenas na memória da página; recarregar a página reinicia o exercício. Nenhum teste altera o antigo serviço externo.
 
-Exercício de testes de interface com Cypress. A estrutura inclui configuração do runner e diretórios para cenários, fixtures e suporte.
+## Executar
 
-## Como executar
+Requer Node.js 22 ou superior.
 
-Na branch padrão `exercicio_cypress`, instale as dependências com `npm install`. Utilize `npm run cypress:open` ou `npm test` conforme o ambiente necessário para os testes.
+```bash
+npm ci
+npm start
+```
 
-## Observações
+A aplicação está disponível em http://127.0.0.1:4173.
 
-Os testes não foram executados nesta revisão. A aplicação testada precisa estar disponível.
+## Testes automatizados
 
-Projeto de estudo. A execução ainda não foi validada nesta revisão.
+Com o servidor manual desligado, execute (o próprio runner inicia o servidor):
+
+```bash
+npm test
+npm run cypress:open
+```
+
+Também há uma suíte independente de Chromium/Playwright:
+
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+
+A suíte cobre inclusão, edição, exclusão, formulário inválido e renderização de conteúdo como texto.
+
+## Resultado da revisão (22/12/2026)
+
+Os cinco testes da suíte Playwright passaram em Chromium real. O Cypress foi instalado como pacote, mas o download de seu executável retornou HTTP 403 no ambiente de revisão; a execução específica do Cypress permanece pendente. Há um workflow de CI para executar as duas suítes em um ambiente compatível.

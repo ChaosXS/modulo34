@@ -1,17 +1,19 @@
 {
   "name": "modulo34",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Exercício local de testes end-to-end de agenda de contatos",
   "scripts": {
-    "test": "cypress run",
-    "cypress:open": "cypress open"
+    "start": "node scripts/server.cjs",
+    "test": "node scripts/cypress.cjs run",
+    "cypress:open": "node scripts/cypress.cjs open",
+    "test:browser": "node --test tests/browser.test.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "cypress": "^15.16.0"
+    "cypress": "^15.16.0",
+    "playwright": "^1.66.1"
   }
 }
