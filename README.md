@@ -33,4 +33,4 @@ A suíte cobre inclusão, edição, exclusão, formulário inválido e renderiza
 
 ## Resultado da revisão (22/12/2026)
 
-Os cinco testes da suíte Playwright passaram em Chromium real. O Cypress foi instalado como pacote, mas o download de seu executável retornou HTTP 403 no ambiente de revisão; a execução específica do Cypress permanece pendente. Há um workflow de CI para executar as duas suítes em um ambiente compatível.
+Os cinco testes da suíte Playwright passaram no Chromium local. Apesar do bloqueio HTTP 403 no download local do executável Cypress, as duas suítes foram executadas com sucesso no [GitHub Actions](https://github.com/ChaosXS/modulo34/actions/runs/51154591797). O workflow está configurado para repetir os testes a cada push e pull request.
